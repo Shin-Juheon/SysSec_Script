@@ -2,7 +2,7 @@
 
 echo "== [U-25] World Writable 파일 점검 =="
 
-# Exclude virtual file system
+# Exclude virtual file systems
 FILES=$(find / -type d \( -name "proc" -o -name "sys" -o -name "dev" -o -name "run" -o -name "tmp" -o -name "var/tmp" \) -prune -o -type f -perm -002 -print 2>/dev/null)
 
 if [ -z "$FILES" ]; then
