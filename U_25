@@ -1,2 +1,16 @@
 #!/bin/bash
-echo "dsfsdf"
+
+echo "== [U-25] World Writable 파일 점검 =="
+
+# Exclude virtual file system
+FILES=$(find / -type d \( -name "proc" -o -name "sys" -o -name "dev" -o -name "run" -o -name "tmp" -o -name "var/tmp" \) -prune -o -type f -perm -002 -print 2>/dev/null)
+
+if [ -z "$FILES" ]; then
+    echo "[결과] 양호"
+else
+    echo "[결과] 취약"
+    echo "$FILES" | while read -r file; do ls -ld "$file" 2>/dev/null; done
+    echo ""
+    echo "[해결 방법]"
+    echo "- 일반 사용자(Other)의 쓰기(w) 권한 제거: chmod o-w <파일명>"
+fi

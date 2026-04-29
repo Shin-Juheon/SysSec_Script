@@ -1,2 +1,16 @@
 #!/bin/bash
-echo "sdf"
+
+echo "== [U-15] 소유자 없는 파일 및 디렉터리 점검 =="
+
+FILES=$(find / -type d \( -name "proc" -o -name "sys" -o -name "dev" -o -name "run" \) -prune -o \( -nouser -o -nogroup \) -print 2>/dev/null)
+
+if [ -z "$FILES" ]; then
+    echo "[결과] 양호"
+else
+    echo "[결과] 취약"
+    echo "$FILES" | while read -r file; do ls -ld "$file" 2>/dev/null; done
+    echo ""
+    echo "[해결 방법]"
+    echo "- 불필요한 파일인 경우 삭제: rm -rf <파일 및 디렉터리명>"
+    echo "- 필요한 파일인 경우 소유자 변경: chown <계정명>:<그룹명> <파일 및 디렉터리명>"
+fi
